@@ -76,7 +76,15 @@
     letter-spacing: 2px;
     color: var(--muted);
   }
+  .rolle {
+    width: 30px;
+    height: 30px;
+  }
   .lane {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     font-size: 1.7rem;
     font-weight: 700;
     color: var(--gold);
@@ -178,12 +186,16 @@
     return zufall(ohne.length ? ohne : pool);
   }
 
+  // Offizielle Rollen-Symbole (über CommunityDragon)
+  const ICON_URL = "https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/icon-position-";
+  const ICONS = { "Top": "top", "Jungle": "jungle", "Mid": "middle", "Bot": "bottom", "Support": "utility" };
+
   function zeige(slot) {
     const { lane, champ } = aktuell[slot];
     const karte = document.getElementById(slot);
     karte.innerHTML = `
       <div class="label">${slot === "prio" ? "Primary Lane" : "Secondary Lane"}</div>
-      <div class="lane">${lane}</div>
+      <div class="lane"><img class="rolle" src="${ICON_URL}${ICONS[lane]}.png" alt="">${lane}</div>
       <div class="champ">
         <img src="https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${champ.image.full}" alt="${champ.name}">
         <div class="name">${champ.name}</div>
