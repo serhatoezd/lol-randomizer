@@ -1,0 +1,53 @@
+/* Aussehen für die Unterseiten (About, Privacy Policy) – gleiche Farben wie die Hauptseite */
+:root {
+  --bg: #0a0e14;
+  --gold: #c8aa6e;
+  --text: #e8e6e1;
+  --muted: #8a93a0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1a2330, var(--bg) 60%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px;
+}
+.text {
+  max-width: 680px;
+  width: 100%;
+  line-height: 1.6;
+}
+h1 {
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 16px 0 20px;
+}
+h2 {
+  color: var(--gold);
+  font-size: 1.15rem;
+  margin: 28px 0 8px;
+}
+a { color: var(--gold); }
+.zurueck { text-decoration: none; font-size: 0.95rem; }
+.stand { color: var(--muted); font-size: 0.9rem; }
+footer {
+  margin-top: auto;
+  padding-top: 48px;
+  max-width: 680px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+footer nav {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+footer nav a { color: var(--muted); text-decoration: none; }
+footer nav a:hover { color: var(--gold); }

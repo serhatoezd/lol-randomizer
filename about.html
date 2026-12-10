@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About – LoL Randomizer</title>
+<meta name="description" content="What the LoL Randomizer is, how it picks lanes and champions, and where its data comes from.">
+<link rel="canonical" href="https://serhatoezd.github.io/lol-randomizer/about.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23c8aa6e'/%3E%3Cg fill='%230a0e14'%3E%3Ccircle cx='20' cy='20' r='6'/%3E%3Ccircle cx='44' cy='20' r='6'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Ccircle cx='20' cy='44' r='6'/%3E%3Ccircle cx='44' cy='44' r='6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="seite.css">
+</head>
+<body>
+<main class="text">
+  <a class="zurueck" href="./">← Back to the randomizer</a>
+
+  <h1>About</h1>
+
+  <p>
+    LoL Randomizer is a small, free tool for League of Legends players. It rolls a random
+    <strong>primary lane</strong> and a different <strong>secondary lane</strong>, and gives you
+    a random champion that is actually played on each of them.
+  </p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Roll</strong> picks both lanes and a champion for each.</li>
+    <li><strong>Roll Primary / Roll Secondary</strong> picks only one lane.</li>
+    <li><strong>Reroll</strong> gives you a different lane on that card.</li>
+    <li><strong>New Champ</strong> keeps the lane and gives you a different champion.</li>
+  </ul>
+  <p>The two lanes and the two champions are never the same.</p>
+
+  <h2>Where the data comes from</h2>
+  <p>
+    The champion list, names and pictures are loaded live from Riot's official
+    <a href="https://developer.riotgames.com/docs/lol#data-dragon">Data Dragon</a>, so new
+    champions appear automatically. The lane icons come from
+    <a href="https://www.communitydragon.org/">CommunityDragon</a>.
+  </p>
+  <p>
+    Which champion fits which lane is a hand-made list. It was last checked against the public
+    tier lists on <a href="https://u.gg/lol/tier-list">u.gg</a> for patch 26.24. Champions that
+    are not on the list yet are sorted by their class until the list is updated.
+  </p>
+
+  <h2>Source code</h2>
+  <p>
+    The site is open source:
+    <a href="https://github.com/serhatoezd/lol-randomizer">github.com/serhatoezd/lol-randomizer</a>.
+    Found a champion on the wrong lane? Open an issue there.
+  </p>
+</main>
+
+<footer>
+  <nav><a href="./">Randomizer</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a></nav>
+  LoL Randomizer isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games
+  or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all
+  associated properties are trademarks or registered trademarks of Riot Games, Inc.
+</footer>
+</body>
+</html>
