@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoL Randomizer</title>
+<style>
+  :root {
+    --bg: #0a0e14;
+    --card: #141a23;
+    --rand: #2a3442;
+    --gold: #c8aa6e;
+    --text: #e8e6e1;
+    --muted: #8a93a0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1a2330, var(--bg) 60%);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 2rem;
+  }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .optionen {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 24px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    border-radius: 6px;
+    padding: 8px 14px;
+    transition: background 0.15s;
+  }
+  button:hover { background: rgba(200, 170, 110, 0.15); }
+  #wuerfeln {
+    background: var(--gold);
+    color: #111;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 14px 40px;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  #wuerfeln:hover { background: #e0c48a; }
+  #wuerfeln:disabled { opacity: 0.5; cursor: wait; }
+  .karten {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 680px;
+  }
+  .karte {
+    background: var(--card);
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+  }
+  .label {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+  .lane {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 6px 0 18px;
+  }
+  .champ img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    display: block;
+    margin: 0 auto 10px;
+    background: var(--rand);
+  }
+  .champ .name { font-size: 1.3rem; font-weight: 600; }
+  .champ .titel { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+  .knoepfe { display: flex; gap: 8px; justify-content: center; }
+  .leer { color: var(--muted); padding: 40px 0; }
+  .fehler { color: #e57373; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>LoL Randomizer</h1>
+<p class="sub">Zufällige Prio-Lane, Second-Lane und Champions</p>
+
+<div class="optionen">
+  <label><input type="checkbox" id="passend" checked> Champions passend zur Lane</label>
+</div>
+
+<button id="wuerfeln" disabled>Lade Champions…</button>
+
+<div class="karten">
+  <div class="karte" id="prio">
+    <div class="label">Prio Lane</div>
+    <div class="leer">Drück auf Würfeln</div>
+  </div>
+  <div class="karte" id="second">
+    <div class="label">Second Lane</div>
+    <div class="leer">Drück auf Würfeln</div>
+  </div>
+</div>
+
+<p class="fehler" id="fehler"></p>
+
+<script>
+  // Welche Champion-Klassen (Tags von Riot) zu welcher Lane passen
+  const LANES = {
+    "Top":     ["Fighter", "Tank"],
+    "Jungle":  ["Fighter", "Assassin", "Tank"],
+    "Mid":     ["Mage", "Assassin"],
+    "Bot":     ["Marksman"],
+    "Support": ["Support"]
+  };
+
+  let champions = [];
+  let version = "";
+  let aktuell = { prio: null, second: null };
+
+  const zufall = (liste) => liste[Math.floor(Math.random() * liste.length)];
+
+  // Champion-Liste live von Riot (Data Dragon) laden
+  async function ladeChampions() {
+    const versionen = await fetch("https://ddragon.leagueoflegends.com/api/versions.json").then(r => r.json());
+    version = versionen[0];
+    const daten = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/de_DE/champion.json`).then(r => r.json());
+    champions = Object.values(daten.data);
+  }
+
+  function championFuer(lane, ausser) {
+    let pool = champions;
+    if (document.getElementById("passend").checked) {
+      pool = champions.filter(c => c.tags.some(t => LANES[lane].includes(t)));
+    }
+    // nicht denselben Champion zweimal
+    const ohne = pool.filter(c => c.id !== ausser);
+    return zufall(ohne.length ? ohne : pool);
+  }
+
+  function zeige(slot) {
+    const { lane, champ } = aktuell[slot];
+    const karte = document.getElementById(slot);
+    karte.innerHTML = `
+      <div class="label">${slot === "prio" ? "Prio Lane" : "Second Lane"}</div>
+      <div class="lane">${lane}</div>
+      <div class="champ">
+        <img src="https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${champ.image.full}" alt="${champ.name}">
+        <div class="name">${champ.name}</div>
+        <div class="titel">${champ.title}</div>
+      </div>
+      <div class="knoepfe">
+        <button onclick="neuerChamp('${slot}')">Anderer Champ</button>
+        <button onclick="neueLane('${slot}')">Andere Lane</button>
+      </div>`;
+  }
+
+  function anderer(slot) {
+    return slot === "prio" ? "second" : "prio";
+  }
+
+  function wuerfeln() {
+    const lanes = Object.keys(LANES);
+    const prioLane = zufall(lanes);
+    const secondLane = zufall(lanes.filter(l => l !== prioLane));
+    const prioChamp = championFuer(prioLane);
+    aktuell.prio = { lane: prioLane, champ: prioChamp };
+    aktuell.second = { lane: secondLane, champ: championFuer(secondLane, prioChamp.id) };
+    zeige("prio");
+    zeige("second");
+  }
+
+  function neuerChamp(slot) {
+    const a = aktuell[slot];
+    const besetzt = [a.champ.id, aktuell[anderer(slot)].champ.id];
+    let neu;
+    do { neu = championFuer(a.lane); } while (besetzt.includes(neu.id) && champions.length > 2);
+    a.champ = neu;
+    zeige(slot);
+  }
+
+  function neueLane(slot) {
+    const andereLane = aktuell[anderer(slot)].lane;
+    const frei = Object.keys(LANES).filter(l => l !== andereLane && l !== aktuell[slot].lane);
+    const lane = zufall(frei);
+    aktuell[slot] = { lane, champ: championFuer(lane, aktuell[anderer(slot)].champ.id) };
+    zeige(slot);
+  }
+
+  const knopf = document.getElementById("wuerfeln");
+  knopf.addEventListener("click", wuerfeln);
+
+  ladeChampions()
+    .then(() => {
+      knopf.disabled = false;
+      knopf.textContent = "Würfeln";
+    })
+    .catch(() => {
+      knopf.textContent = "Fehler";
+      document.getElementById("fehler").textContent =
+        "Champions konnten nicht geladen werden. Bist du online?";
+    });
+</script>
+
+</body>
+</html>
