@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -101,18 +101,18 @@
 <body>
 
 <h1>LoL Randomizer</h1>
-<p class="sub">Zufällige Prio-Lane, Second-Lane und Champions</p>
+<p class="sub">Random primary lane, secondary lane and champions</p>
 
-<button id="wuerfeln" disabled>Lade Champions…</button>
+<button id="wuerfeln" disabled>Loading champions…</button>
 
 <div class="karten">
   <div class="karte" id="prio">
-    <div class="label">Prio Lane</div>
-    <div class="leer">Drück auf Würfeln</div>
+    <div class="label">Primary Lane</div>
+    <div class="leer">Hit Roll to start</div>
   </div>
   <div class="karte" id="second">
-    <div class="label">Second Lane</div>
-    <div class="leer">Drück auf Würfeln</div>
+    <div class="label">Secondary Lane</div>
+    <div class="leer">Hit Roll to start</div>
   </div>
 </div>
 
@@ -165,7 +165,7 @@
   async function ladeChampions() {
     const versionen = await fetch("https://ddragon.leagueoflegends.com/api/versions.json").then(r => r.json());
     version = versionen[0];
-    const daten = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/de_DE/champion.json`).then(r => r.json());
+    const daten = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion.json`).then(r => r.json());
     champions = Object.values(daten.data);
   }
 
@@ -182,7 +182,7 @@
     const { lane, champ } = aktuell[slot];
     const karte = document.getElementById(slot);
     karte.innerHTML = `
-      <div class="label">${slot === "prio" ? "Prio Lane" : "Second Lane"}</div>
+      <div class="label">${slot === "prio" ? "Primary Lane" : "Secondary Lane"}</div>
       <div class="lane">${lane}</div>
       <div class="champ">
         <img src="https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${champ.image.full}" alt="${champ.name}">
@@ -190,8 +190,8 @@
         <div class="titel">${champ.title}</div>
       </div>
       <div class="knoepfe">
-        <button onclick="neuerChamp('${slot}')">Anderer Champ</button>
-        <button onclick="neueLane('${slot}')">Andere Lane</button>
+        <button onclick="neuerChamp('${slot}')">New Champ</button>
+        <button onclick="neueLane('${slot}')">New Lane</button>
       </div>`;
   }
 
@@ -233,12 +233,12 @@
   ladeChampions()
     .then(() => {
       knopf.disabled = false;
-      knopf.textContent = "Würfeln";
+      knopf.textContent = "Roll";
     })
     .catch(() => {
-      knopf.textContent = "Fehler";
+      knopf.textContent = "Error";
       document.getElementById("fehler").textContent =
-        "Champions konnten nicht geladen werden. Bist du online?";
+        "Could not load champions. Are you online?";
     });
 </script>
 
