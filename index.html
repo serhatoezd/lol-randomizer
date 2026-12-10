@@ -3,7 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LoL Randomizer</title>
+<title>LoL Randomizer – Random Lane &amp; Champion Picker</title>
+<meta name="description" content="Free League of Legends randomizer: roll a random primary lane, secondary lane and a fitting champion for each. Reroll one lane or just the champion.">
+<meta name="theme-color" content="#c8aa6e">
+<link rel="canonical" href="https://serhatoezd.github.io/lol-randomizer/">
+
+<!-- Vorschau, wenn der Link in Discord, WhatsApp usw. geteilt wird -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="LoL Randomizer – Random Lane & Champion Picker">
+<meta property="og:description" content="Roll a random primary and secondary lane with a fitting champion for each.">
+<meta property="og:url" content="https://serhatoezd.github.io/lol-randomizer/">
+
+<!-- Tab-Icon: goldener Würfel -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23c8aa6e'/%3E%3Cg fill='%230a0e14'%3E%3Ccircle cx='20' cy='20' r='6'/%3E%3Ccircle cx='44' cy='20' r='6'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Ccircle cx='20' cy='44' r='6'/%3E%3Ccircle cx='44' cy='44' r='6'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #0a0e14;
@@ -104,6 +116,16 @@
   .knoepfe { display: flex; gap: 8px; justify-content: center; }
   .leer { color: var(--muted); padding: 40px 0; }
   .fehler { color: #e57373; margin-top: 20px; }
+  footer {
+    margin-top: auto;
+    padding-top: 48px;
+    max-width: 680px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    opacity: 0.7;
+  }
 </style>
 </head>
 <body>
@@ -125,6 +147,12 @@
 </div>
 
 <p class="fehler" id="fehler"></p>
+
+<footer>
+  LoL Randomizer isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games
+  or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all
+  associated properties are trademarks or registered trademarks of Riot Games, Inc.
+</footer>
 
 <script>
   // Welche Champions man auf welcher Lane wirklich spielt (Riot-IDs)
