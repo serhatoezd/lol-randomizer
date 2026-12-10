@@ -33,14 +33,6 @@
     font-size: 2rem;
   }
   .sub { color: var(--muted); margin: 0 0 28px; }
-  .optionen {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    margin-bottom: 24px;
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
   button {
     font: inherit;
     cursor: pointer;
@@ -111,10 +103,6 @@
 <h1>LoL Randomizer</h1>
 <p class="sub">Zufällige Prio-Lane, Second-Lane und Champions</p>
 
-<div class="optionen">
-  <label><input type="checkbox" id="passend" checked> Champions passend zur Lane</label>
-</div>
-
 <button id="wuerfeln" disabled>Lade Champions…</button>
 
 <div class="karten">
@@ -182,12 +170,9 @@
   }
 
   function championFuer(lane, ausser) {
-    let pool = champions;
-    if (document.getElementById("passend").checked) {
-      pool = champions.filter(c => bekannt.has(c.id)
-        ? LANES[lane].includes(c.id)
-        : c.tags.some(t => KLASSEN[lane].includes(t)));
-    }
+    const pool = champions.filter(c => bekannt.has(c.id)
+      ? LANES[lane].includes(c.id)
+      : c.tags.some(t => KLASSEN[lane].includes(t)));
     // nicht denselben Champion zweimal
     const ohne = pool.filter(c => c.id !== ausser);
     return zufall(ohne.length ? ohne : pool);
