@@ -116,11 +116,11 @@
 <div class="karten">
   <div class="karte" id="prio">
     <div class="label">Primary Lane</div>
-    <div class="leer">Hit Roll to start</div>
+    <div class="leer">Loading…</div>
   </div>
   <div class="karte" id="second">
     <div class="label">Secondary Lane</div>
-    <div class="leer">Hit Roll to start</div>
+    <div class="leer">Loading…</div>
   </div>
 </div>
 
@@ -222,9 +222,17 @@
     zeige("second");
   }
 
+  // Leere Kachel mit eigenem Roll-Button (nur diese Lane würfeln)
+  function leer(slot) {
+    document.getElementById(slot).innerHTML = `
+      <div class="label">${slot === "prio" ? "Primary Lane" : "Secondary Lane"}</div>
+      <div class="leer"><button onclick="neueLane('${slot}')">Roll ${slot === "prio" ? "Primary" : "Secondary"}</button></div>`;
+  }
+
   function neuerChamp(slot) {
     const a = aktuell[slot];
-    const besetzt = [a.champ.id, aktuell[anderer(slot)].champ.id];
+    const andere = aktuell[anderer(slot)];
+    const besetzt = [a.champ.id, andere && andere.champ.id];
     let neu;
     do { neu = championFuer(a.lane); } while (besetzt.includes(neu.id) && champions.length > 2);
     a.champ = neu;
@@ -232,10 +240,11 @@
   }
 
   function neueLane(slot) {
-    const andereLane = aktuell[anderer(slot)].lane;
-    const frei = Object.keys(LANES).filter(l => l !== andereLane && l !== aktuell[slot].lane);
+    const andere = aktuell[anderer(slot)];
+    const jetzt = aktuell[slot];
+    const frei = Object.keys(LANES).filter(l => l !== (andere && andere.lane) && l !== (jetzt && jetzt.lane));
     const lane = zufall(frei);
-    aktuell[slot] = { lane, champ: championFuer(lane, aktuell[anderer(slot)].champ.id) };
+    aktuell[slot] = { lane, champ: championFuer(lane, andere && andere.champ.id) };
     zeige(slot);
   }
 
@@ -246,6 +255,8 @@
     .then(() => {
       knopf.disabled = false;
       knopf.textContent = "Roll";
+      leer("prio");
+      leer("second");
     })
     .catch(() => {
       knopf.textContent = "Error";
